@@ -1,36 +1,34 @@
 class Solution {
+    // static int func(int[]nums, int ind){
+    //     if(ind>=nums.length) return 0;
 
-    // //Recursion
-    // static int func(int index,int[] nums, int n){
-    //     if(index>=n) return 0;
-        
-    //     int select= nums[index] + func(index+2,nums,nums.length);
-    //     int skip= 0 + func(index+1,nums,nums.length); //if you dont rob the current house, money is "0" and you move to the next house.
+    //     int select= nums[ind] + func(num,ind+2);
+    //     int notSelect= 0 + func(nums, ind+1);
 
-    //     return Math.max(select,skip);
+    //     return Math.max(select, notSelect);
     // }
+
     // public int rob(int[] nums) {
-    //     int money=func(0,nums,nums.length);
-    //     return money;
+    //     return func(nums,0);
     // }
 
-
-    //Memoization
-    static int func(int index,int[] nums, int n, int[] dp){
-        if(index>=n) return 0;
-
-        if(dp[index]!=-1) return dp[index];
-        
-        int select= nums[index] + func(index+2,nums,nums.length,dp);
-        int skip= 0 + func(index+1,nums,nums.length, dp); 
-
-        return dp[index]=Math.max(select,skip);
-
-    }
+    //TABULATION
     public int rob(int[] nums) {
-        int[] dp= new int[nums.length+1];
-        Arrays.fill(dp,-1);
-        int money=func(0,nums,nums.length, dp);
-        return money;
+        if(nums.length==1)return nums[0];
+
+        int[]dp=new int[nums.length];
+        dp[0]=nums[0];
+
+        for(int i=1; i<nums.length; i++){
+            int select= nums[i];
+            if(i-2>=0){
+                select=nums[i]+dp[i-2];
+            }
+            int notSelect= 0 + dp[i-1];
+
+            dp[i]=Math.max(select, notSelect);
+        }
+
+        return dp[nums.length-1];
     }
 }
