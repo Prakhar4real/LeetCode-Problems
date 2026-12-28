@@ -4,9 +4,8 @@ class Solution {
         int m=matrix.length, n=matrix[0].length;
         int[][]ans=new int[m][n];
 
-        for(int i=0; i<n; i++) ans[0][i]=matrix[0][i];
-        
-        for(int j=1; j<m; j++) ans[j][0]=matrix[j][0];
+        for(int i=0; i<n; i++) ans[0][i]=matrix[0][i]; //copy row 1 of matrix
+        for(int j=1; j<m; j++) ans[j][0]=matrix[j][0]; //copy col 1 of matrix
 
         for(int i=1; i<m; i++){
             for(int j=1; j<n; j++){
